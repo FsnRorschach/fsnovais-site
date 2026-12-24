@@ -191,7 +191,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .card-light { background: var(--white); }
 .card-light h3 { font-size: 40px; line-height: 1.05; }
 
-/* Sobre e contato */
+/* Sobre */
 .split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
@@ -214,22 +214,57 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .skills dd { color: var(--muted-on-dark); line-height: 1.5; }
 
 .contact { background: var(--blue); }
-.contact .split { padding-block: 100px; }
-.contact-text { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
-.contact-text p { max-width: 440px; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
-.contact-list { display: flex; flex-direction: column; gap: 28px; }
-.contact-list > div { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.contact-list span { font-size: 16px; }
-.contact-list a {
-  padding: 8px 0;
-  color: var(--ink);
-  font-size: 22px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
+.contact .container { padding-block: 100px; }
+.contact-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
 }
+.contact-text .title { max-width: 720px; text-wrap: balance; }
+.contact-text p { max-width: 440px; font-size: 20px; line-height: 1.5; text-wrap: balance; }
 
-.site-footer { background: var(--ink); }
-.site-footer .container { padding-block: 40px; }
+/* Rodapé */
+.site-footer { background: var(--ink); color: var(--paper); }
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 32px;
+  padding-block: 40px;
+}
+/* Símbolo ® ao lado do nome. */
+.brand-name sup {
+  margin-left: 2px;
+  font-size: 0.8em;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0;
+}
+.footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.footer-contact a { color: var(--paper); }
+.contact-email {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 18px;
+}
+.contact-email .icon { flex: none; width: 28px; height: 28px; }
+.contact-social { display: flex; gap: 12px; margin-inline: -6px; }
+.contact-social a { padding: 6px; }
+.contact-social .icon { display: block; width: 32px; height: 32px; }
+.contact-social a:hover { opacity: 0.7; }
+.footer-legal {
+  flex-basis: 100%;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-on-dark);
+  color: var(--muted-on-dark);
+  font-size: 16px;
+  text-align: center;
+}
 
 /* Telas estreitas: o respiro do cartão diminui para os títulos caberem. */
 @media (max-width: 359px) {

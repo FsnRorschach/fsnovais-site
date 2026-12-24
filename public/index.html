@@ -128,7 +128,7 @@
     </section>
 
     <section id="contato" class="contact">
-      <div class="container split">
+      <div class="container">
         <!-- email_off impede que a Cloudflare reescreva os links mailto,
              o que exigiria JavaScript, bloqueado pela CSP. -->
         <!--email_off-->
@@ -136,11 +136,6 @@
           <h2 class="title title-large">O que você precisa construir?</h2>
           <p>Conte em poucas linhas qual é o problema e para quando precisa.</p>
           <a class="button button-dark" href="mailto:contato@fsnovais.com.br?subject=Projeto%20pelo%20site%20FSNovais">Enviar e-mail</a>
-        </div>
-        <div class="contact-list">
-          <div><span>E-mail</span><a href="mailto:contato@fsnovais.com.br">contato@fsnovais.com.br</a></div>
-          <div><span>WhatsApp</span><a href="https://wa.me/5511956872121" target="_blank" rel="noopener">+55 11 95687-2121</a></div>
-          <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/fabio-novais" target="_blank" rel="noopener">linkedin.com/in/fabio-novais</a></div>
         </div>
         <!--/email_off-->
       </div>
@@ -151,8 +146,27 @@
     <div class="container">
       <div class="brand">
         <svg role="img" aria-label="FSNovais" width="74" height="28" viewBox="0 0 169 64"><path fill="#F3F5F6" d="M0 0H44V14H14V64H0Z"/><path fill="#F3F5F6" d="M19 25H38V39H19Z"/><path fill="none" stroke="#F3F5F6" stroke-width="14" d="M96 7H72C54 7 54 32 72 32H77C95 32 95 57 77 57H52"/><path fill="none" stroke="#F3F5F6" stroke-width="14" d="M113 64V7H122C140 7 135 57 153 57H162V28"/><path fill="#3D9BFF" d="M155 0H169V14H155Z"/></svg>
+        <!-- Lugar do símbolo: <sup>®</sup> logo depois de "Web". -->
         <div class="brand-name">FSNovais <span>Web</span></div>
       </div>
+      <!--email_off-->
+      <!-- Ícones: Font Awesome Free (https://fontawesome.com), licença CC BY 4.0. -->
+      <div class="footer-contact">
+        <a class="contact-email" href="mailto:contato@fsnovais.com.br">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg>
+          <span>contato@fsnovais.com.br</span>
+        </a>
+        <div class="contact-social">
+          <a href="https://wa.me/5511956872121" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/fabio-novais" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 448 512"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <!--/email_off-->
+      <p class="footer-legal">© 2026 FSNovais Web</p>
     </div>
   </footer>
 </body>
