@@ -1,0 +1,22 @@
+services:
+  site:
+    build: .
+    image: fsnovais-site:latest
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:?defina TRAEFIK_NETWORK}
+      - traefik.http.routers.fsnovais-site.rule=Host(`${SITE_HOST:-fsnovais.com.br}`)
+      - traefik.http.routers.fsnovais-site.entrypoints=${TRAEFIK_ENTRYPOINT:?defina TRAEFIK_ENTRYPOINT}
+      - traefik.http.routers.fsnovais-site.tls=true
+      - traefik.http.routers.fsnovais-site.tls.certresolver=${TRAEFIK_CERTRESOLVER:?defina TRAEFIK_CERTRESOLVER}
+      - traefik.http.services.fsnovais-site.loadbalancer.server.port=8080
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:?defina TRAEFIK_NETWORK}
