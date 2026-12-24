@@ -1,22 +1,46 @@
+# Stack para Docker Swarm (Portainer). O Swarm não gera a imagem:
+# ela precisa existir na VPS antes do deploy. Veja o README.
+version: "3.9"
+
 services:
   site:
-    build: .
-    image: fsnovais-site:latest
-    restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
+    image: fsnovais-site:${APP_VERSION:?defina APP_VERSION}
     networks:
-      - traefik
-    labels:
-      - traefik.enable=true
-      - traefik.docker.network=${TRAEFIK_NETWORK:?defina TRAEFIK_NETWORK}
-      - traefik.http.routers.fsnovais-site.rule=Host(`${SITE_HOST:-fsnovais.com.br}`)
-      - traefik.http.routers.fsnovais-site.entrypoints=${TRAEFIK_ENTRYPOINT:?defina TRAEFIK_ENTRYPOINT}
-      - traefik.http.routers.fsnovais-site.tls=true
-      - traefik.http.routers.fsnovais-site.tls.certresolver=${TRAEFIK_CERTRESOLVER:?defina TRAEFIK_CERTRESOLVER}
-      - traefik.http.services.fsnovais-site.loadbalancer.server.port=8080
+      - traefik_public
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        failure_action: rollback
+      restart_policy:
+        condition: any
+        delay: 5s
+      resources:
+        limits:
+          cpus: "0.3"
+          memory: 128M
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=traefik_public"
+
+        # HTTP: redireciona para HTTPS
+        - "traefik.http.routers.fsnovais-site-http.rule=Host(`${APP_DOMAIN:?defina APP_DOMAIN}`)"
+        - "traefik.http.routers.fsnovais-site-http.entrypoints=web"
+        - "traefik.http.routers.fsnovais-site-http.middlewares=redirect-to-https@docker"
+
+        # HTTPS: certificado do Let's Encrypt
+        - "traefik.http.routers.fsnovais-site.rule=Host(`${APP_DOMAIN:?defina APP_DOMAIN}`)"
+        - "traefik.http.routers.fsnovais-site.entrypoints=websecure"
+        - "traefik.http.routers.fsnovais-site.tls=true"
+        - "traefik.http.routers.fsnovais-site.tls.certresolver=le"
+        - "traefik.http.routers.fsnovais-site.service=fsnovais-site"
+
+        - "traefik.http.routers.fsnovais-site-http.service=fsnovais-site"
+        - "traefik.http.services.fsnovais-site.loadbalancer.server.port=8080"
 
 networks:
-  traefik:
+  traefik_public:
     external: true
-    name: ${TRAEFIK_NETWORK:?defina TRAEFIK_NETWORK}
+    name: traefik_public
